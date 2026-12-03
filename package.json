@@ -1,0 +1,68 @@
+{
+  "name": "nimdanga-dairy-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:client": "vite --config client/vite.config.js",
+    "dev:server": "node --env-file-if-exists=.env --watch server/index.js",
+    "build": "vite build --config client/vite.config.js",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "admin": "node --env-file-if-exists=.env server/scripts/admin.js",
+    "local:setup": "node scripts/local-setup.js",
+    "local:db": "node --env-file-if-exists=.env scripts/local-db.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:browser": "node scripts/browser-test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "axios": "^1.13.2",
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "csv-parse": "^7.0.3",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "jspdf": "^4.0.0",
+    "jspdf-autotable": "^5.0.2",
+    "lucide-react": "^0.468.0",
+    "mongoose": "^8.19.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.62.0",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^2.15.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "^6.8.0",
+    "@testing-library/react": "^16.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.4.21",
+    "jsdom": "^26.1.0",
+    "mongodb-memory-server-core": "^10.4.0",
+    "playwright-core": "^1.55.0",
+    "postcss": "^8.5.6",
+    "prettier": "^3.10.1",
+    "rollup": "npm:@rollup/wasm-node@4.69.3",
+    "supertest": "^7.1.4",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.4.1",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@4.69.3",
+    "exceljs": {
+      "uuid": "11.1.1"
+    }
+  }
+}
