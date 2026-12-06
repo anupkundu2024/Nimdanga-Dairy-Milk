@@ -5,11 +5,6 @@ validateAuthConfig();
 
 if (!process.env.MONGODB_URI)
   throw new Error('Set MONGODB_URI in .env or run npm run local:setup.');
-if (
-  process.env.NODE_ENV === 'production' &&
-  !process.env.CLIENT_ORIGIN?.startsWith('https://')
-)
-  throw new Error('Set CLIENT_ORIGIN to the public HTTPS address.');
 await mongoose.connect(process.env.MONGODB_URI, {
   serverSelectionTimeoutMS: 12000,
 });

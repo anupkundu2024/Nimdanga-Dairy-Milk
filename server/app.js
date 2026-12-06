@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import coreRouter from './core/router.js';
 import { authenticate } from './core/auth.js';
 import domainRouter from './domain/router.js';
+import { getClientOrigins } from './origins.js';
 
 const app = express();
 app.disable('x-powered-by');
@@ -26,11 +27,7 @@ app.use(
     },
   }),
 );
-const origins = (
-  process.env.CLIENT_ORIGIN || 'http://localhost:5173,http://127.0.0.1:5173'
-)
-  .split(',')
-  .map((s) => s.trim());
+const origins = getClientOrigins();
 app.use(
   '/api',
   (req, res, next) => {
